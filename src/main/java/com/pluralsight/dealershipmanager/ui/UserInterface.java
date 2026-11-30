@@ -71,6 +71,7 @@ public class UserInterface {
                     7 - List ALL vehicles
                     8 - Add a vehicle
                     9 - Remove a vehicle
+                    10 - Sell or Lease a vehicle
                     99 - Quit
                     Enter Option:\s""");
 
@@ -84,6 +85,7 @@ public class UserInterface {
                 case 7-> processGetByAllVehiclesRequest();
                 case 8-> processAddVehicleRequest();
                 case 9-> processRemoveVehicleRequest();
+                case 10-> processSellLeaseVehicle();
                 case 99-> {
                     System.out.println("Goodbye!");
                     System.exit(0);
@@ -198,6 +200,25 @@ public class UserInterface {
             dealership.removeVehicle(vehicleVin);
             fileManager.saveDealership(dealership);
             System.out.printf("Removed VIN %d %n", vin);
+        }
+
+    }
+
+    public void processSellLeaseVehicle(){
+        System.out.println("VIN: ");
+        int vin = input.nextInt();
+        input.nextLine();
+        Vehicle vehicleVin = null;
+        for(Vehicle vehicle : dealership.getAllVehicles()){
+            if(vehicle.getVin() == vin){
+                vehicleVin = vehicle;
+            }
+        }
+
+        if(vehicleVin != null){
+            System.out.println("Vehicle Found");
+        }else{
+            System.out.println("Vehicle Not Found");
         }
 
     }
