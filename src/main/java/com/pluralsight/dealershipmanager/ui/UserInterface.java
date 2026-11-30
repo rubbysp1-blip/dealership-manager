@@ -1,15 +1,18 @@
 package com.pluralsight.dealershipmanager.ui;
 
+import com.pluralsight.dealershipmanager.data.ContractDataManager;
 import com.pluralsight.dealershipmanager.data.DealershipFileManager;
-import com.pluralsight.dealershipmanager.model.Dealership;
-import com.pluralsight.dealershipmanager.model.Vehicle;
+import com.pluralsight.dealershipmanager.model.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
     public static Scanner input = new Scanner(System.in);
+    private ContractDataManager contractDataManager;
     private DealershipFileManager fileManager;
     private Dealership dealership;
 
@@ -205,9 +208,36 @@ public class UserInterface {
     }
 
     public void processSellLeaseVehicle(){
-        System.out.println("VIN: ");
-        int vin = input.nextInt();
+//        System.out.println("VIN: ");
+//        int vin = input.nextInt();
+//        input.nextLine();
+        int vin = promptForInt("Vin: ");
         input.nextLine();
+        System.out.print("Name: ");
+        String name = input.nextLine().trim();
+        System.out.print("Email: ");
+        String email = input.nextLine().trim();
+        System.out.print("Sale or Lease: ");
+        String contractType = input.nextLine().trim();
+        int vehicleAgeRequirment = 0;
+        String finance = "";
+        boolean isFinance = false;
+
+        if(contractType.equalsIgnoreCase("lease")){
+            System.out.print("How old is the vehicle:");
+            vehicleAgeRequirment = input.nextInt();
+        }
+        if(vehicleAgeRequirment > 3){
+            System.out.println("Vehicle can not be older than 3 years.");
+        }
+        if(contractType.equalsIgnoreCase("sale")){
+            System.out.print("Want to finance (yes/no): ");
+            finance = input.nextLine().trim();
+        }
+        if (finance.equalsIgnoreCase("yes")){
+            isFinance = true;
+        }
+
         Vehicle vehicleVin = null;
         for(Vehicle vehicle : dealership.getAllVehicles()){
             if(vehicle.getVin() == vin){
@@ -219,6 +249,19 @@ public class UserInterface {
             System.out.println("Vehicle Found");
         }else{
             System.out.println("Vehicle Not Found");
+        }
+
+
+
+        switch (contractType.toLowerCase()){
+            case "lease"-> {
+                Contract leaseContract = new LeaseContract(LocalDate.now(), vehicleVin, email, name);
+                contractDataManager.saveContract(leaseContract);
+            }
+            case "sale"-> {
+                Contract salesContract = new SalesContract(LocalDate.now(), vehicleVin, email, name, isFinance);
+                contractDataManager.saveContract(salesContract);
+            }
         }
 
     }
