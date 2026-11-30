@@ -39,4 +39,9 @@ public class LeaseContract extends Contract{
     public BigDecimal getMonthlyPayment(){
         return calculateMonthlyPayment(getTotalPrice(), new BigDecimal("4.0"), 36);
     }
+
+    public String toCSV() {
+        return expectedEndingValue + "|" +
+                leaseFee + "|";
+    }
 }

@@ -65,9 +65,26 @@ public class SalesContract extends Contract{
             if(isAbovePriceThreshold){
                 return calculateMonthlyPayment(getTotalPrice(), new BigDecimal("4.25"), 48);
             }else{
-                return calculateMonthlyPayment(getVehicleSold().getPrice(), new BigDecimal("5.25"), 24);
+                return calculateMonthlyPayment(getTotalPrice(), new BigDecimal("5.25"), 24);
             }
         }
 
+    }
+
+    @Override
+    public String toString() {
+        return "SalesContract{" +
+                "PRICE_THRESHOLD=" + PRICE_THRESHOLD +
+                ", salesTaxAmount=" + salesTaxAmount +
+                ", recordingFee=" + recordingFee +
+                ", isFinanced=" + isFinanced +
+                '}';
+    }
+
+    public String toCSV() {
+        return PRICE_THRESHOLD +
+                "|" + salesTaxAmount +
+                "|" + isFinanced +
+                "|" + recordingFee;
     }
 }
